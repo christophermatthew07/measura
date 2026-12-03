@@ -1,0 +1,183 @@
+
+{% extends "base.html" %}
+
+{% block title %}Engineering Report | Measura{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div class="eyebrow">Analysis documentation</div>
+    <h1>Engineering Report</h1>
+
+    <p class="muted">
+        Review the report contents before exporting the PDF.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Experiment information</h2>
+
+    <p>
+        Source file:
+        <strong>{{ record.filename }}</strong>
+    </p>
+
+    <p>
+        Measurement:
+        <strong>
+            {{ measurement_info.label }}
+            ({{ measurement_info.unit }})
+        </strong>
+    </p>
+
+    <p>
+        Analysis ID:
+        <span class="muted">{{ record.id }}</span>
+    </p>
+
+    <p>
+        Created:
+        {{ record.created_at }}
+    </p>
+</div>
+
+<div class="card">
+    <h2>Statistical summary</h2>
+
+    <div class="grid">
+
+        <div class="metric">
+            Mean
+            <strong>{{ analysis.statistics.mean }}</strong>
+        </div>
+
+        <div class="metric">
+            Median
+            <strong>{{ analysis.statistics.median }}</strong>
+        </div>
+
+        <div class="metric">
+            Minimum
+            <strong>{{ analysis.statistics.minimum }}</strong>
+        </div>
+
+        <div class="metric">
+            Maximum
+            <strong>{{ analysis.statistics.maximum }}</strong>
+        </div>
+
+        <div class="metric">
+            Range
+            <strong>{{ analysis.statistics.range }}</strong>
+        </div>
+
+        <div class="metric">
+            Standard deviation
+            <strong>
+                {{ analysis.statistics.sample_standard_deviation }}
+            </strong>
+        </div>
+
+    </div>
+</div>
+
+<div class="card">
+    <h2>Reference baseline</h2>
+
+    <p>
+        Samples: {{ pipeline.baseline.sample_count }}
+    </p>
+
+    <p>
+        Mean: {{ pipeline.baseline.mean }}
+    </p>
+
+    <p>
+        Standard deviation:
+        {{ pipeline.baseline.standard_deviation }}
+    </p>
+
+    <p class="muted">
+        {{ pipeline.baseline.start_timestamp }}
+        to
+        {{ pipeline.baseline.end_timestamp }}
+    </p>
+</div>
+
+<div class="card">
+    <h2>Statistical evaluation</h2>
+
+    <p>
+        Window size: {{ pipeline.anomaly_detection.settings.window_size }}
+    </p>
+
+    <p>
+        Alpha: {{ pipeline.anomaly_detection.settings.alpha }}
+    </p>
+
+    <div class="grid">
+        {% for status, count in pipeline.anomaly_detection.summary.items() %}
+        <div class="metric">
+            {{ status | title }}
+            <strong class="{{ status }}">{{ count }}</strong>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card">
+    <h2>Detected events</h2>
+
+    {% for event in pipeline.event_detection.events %}
+
+        <div class="metric" style="margin-bottom: 12px;">
+            <strong style="font-size: 16px;">
+                {{ event.event_id }}
+                —
+                {{ event.severity | title }}
+            </strong>
+
+            <p>
+                Type: {{ event.event_type }}
+            </p>
+
+            <p>
+                Conditions:
+                {{ event.conditions | join(", ") }}
+            </p>
+
+            <p class="muted">
+                {{ event.start_timestamp }}
+                to
+                {{ event.end_timestamp }}
+            </p>
+        </div>
+
+    {% else %}
+
+        <p class="normal">
+            No warning or critical events were detected.
+        </p>
+
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h2>Export report</h2>
+
+    <p class="muted">
+        Generate a PDF report containing the measurement chart,
+        descriptive statistics, data quality, baseline configuration,
+        statistical evaluation, detected events, and methodology notes.
+    </p>
+
+    <a class="button" href="{{ url_for('download_report') }}">
+        Download PDF report
+    </a>
+
+    <a class="button secondary" href="{{ url_for('results') }}">
+        Back to results
+    </a>
+</div>
+
+{% endblock %}

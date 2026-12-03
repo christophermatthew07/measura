@@ -1,37 +1,131 @@
+
 # Measura
 
-Measura is an engineering data analysis tool for checking and analysing recorded measurements stored in CSV files.
+Measura is a local browser-based engineering measurement data
+analysis tool built with Python, C, Flask, and SQLite.
 
-The first version will focus on three types of measurements: temperature, relative humidity, and voltage.
+It analyses timestamped CSV measurements and evaluates statistical
+changes against a user-selected reference baseline.
 
-## Planned features
+## Features
 
-- Import timestamped CSV data and check for missing values, invalid entries, duplicate timestamps, and irregular sampling intervals.
-- Calculate basic statistics and rate of change, with selected numerical calculations handled by C.
-- Compare readings with warning and critical limits set by the user, and group consecutive limit violations into events.
-- Plot measurements over time and generate an analysis report.
+- CSV import and data quality validation
+- Temperature, relative humidity, and voltage measurement channels
+- Numerical calculations using a C computational engine
+- Statistical analysis using Python and SciPy
+- Welch's independent two-sample t-test
+- Brown-Forsythe variance testing
+- Holm-Bonferroni multiple testing correction
+- Statistical anomaly detection
+- Event grouping and severity classification
+- Interactive measurement charts
+- SQLite analysis persistence and history
+- PDF engineering report generation
 
 ## Workflow
 
-A typical analysis will follow this path:
+1. Select measurement type.
+2. Upload timestamped CSV data.
+3. Validate measurement records.
+4. Select a known-normal reference interval.
+5. Configure evaluation window size and significance level.
+6. Run statistical anomaly detection.
+7. Review measurement charts and detected events.
+8. Save results in SQLite and export a PDF report.
 
-```mermaid
-flowchart LR
-    A[CSV file] --> B[Validate data]
-    B --> C[Configure limits]
-    C --> D[Analyse measurements]
-    D --> E[View chart and events]
-    E --> F[Export report]
+## CSV Format
+
+The CSV file must contain exactly two columns:
+
+```csv
+timestamp,value
+2026-12-03 10:00:00,24.5
+2026-12-03 10:01:00,24.7
+2026-12-03 10:02:00,24.9
 ```
+
+Timestamp format:
+
+`%Y-%m-%d %H:%M:%S`
 
 ## Technology
 
-| Part | Technology |
+| Component | Technology |
 |---|---|
-| Numerical calculations | C |
-| Backend and data handling | Python, Flask |
-| C and Python integration | `ctypes` |
-| Frontend | HTML, CSS, JavaScript |
-| Charts | Chart.js |
-| Data storage | SQLite |
+| Web interface | HTML, CSS, JavaScript |
+| Web framework | Flask |
+| Local web server | Waitress |
+| Numerical engine | C |
+| Python-C integration | ctypes |
+| Statistical analysis | SciPy |
+| Data persistence | SQLite |
+| Interactive charts | Chart.js |
+| PDF reporting | ReportLab |
 | Testing | pytest |
+
+## Local Setup
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install requirements:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Ensure the compiled C library exists at:
+
+`core/c_engine/analysis.dll`
+
+If necessary, compile it using a compatible GCC compiler:
+
+```bash
+gcc -shared -o core/c_engine/analysis.dll core/c_engine/analysis.c
+```
+
+Run the application:
+
+```bash
+python run_local.py
+```
+
+Open the website:
+
+`http://127.0.0.1:5000`
+
+## Local Storage
+
+- SQLite database: `database/measura.sqlite3`
+- Uploaded CSV files: `uploads/`
+- Generated PDF reports: `reports/`
+- Flask secret: `instance/secret_key`
+
+These files are local runtime data and must not be committed to Git.
+
+## Statistical Limitations
+
+The reference interval is selected by the user and assumed to
+represent known-normal operating behaviour.
+
+Welch and Brown-Forsythe tests treat observations as independent
+samples. Strong serial correlation can invalidate ordinary
+two-sample test p-values.
+
+Statistical severity is not a physical safety diagnosis.
+
+## Project Scope
+
+Measura V1 analyses previously recorded measurements from CSV files.
+
+It does not currently provide live sensor acquisition, machine-learning
+diagnosis, or automatic physical safety certification.

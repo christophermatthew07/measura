@@ -17,13 +17,21 @@
         </strong>
     </p>
 
-    <a class="button secondary" href="{{ url_for('configuration') }}">
-        Change configuration
-    </a>
+        <a class="button secondary" href="{{ url_for('configuration') }}">
+            Change configuration
+        </a>
 
-    <a class="button" href="{{ url_for('reset') }}">
-        New analysis
-    </a>
+        <a class="button" href="{{ url_for('report') }}">
+            View engineering report
+        </a>
+
+        <a class="button secondary" href="{{ url_for('history') }}">
+            Analysis history
+        </a>
+
+        <a class="button" href="{{ url_for('reset') }}">
+            New analysis
+        </a>
 </div>
 
 <div class="card">
