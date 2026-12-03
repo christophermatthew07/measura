@@ -2,7 +2,8 @@
 # Measura
 
 Measura is a local browser-based engineering measurement data
-analysis tool built with Python, C, Flask, and SQLite.
+analysis tool built with Python, C, Flask, and SQLite. Back in high school I always consume enormous amount of time in analyzing the data from my experiment, but now I have Measura.
+This project encourages me to use system to save my time and effort, while at the same time learning a new skills and knowledge. This was also my CS50x Final Project. 
 
 It analyses timestamped CSV measurements and evaluates statistical
 changes against a user-selected reference baseline.
