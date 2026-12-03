@@ -1,83 +1,99 @@
+
 {% extends "base.html" %}
 
 {% block title %}New Analysis | Measura{% endblock %}
 
 {% block content %}
 
-<div class="card">
-    <h1>New Measurement Analysis</h1>
+<div class="page-heading">
+    <div class="eyebrow">Measurement workspace</div>
 
-    <p>
-        Start a new analysis by selecting the type of physical
-        quantity you want to examine.
-    </p>
+    <h1>Start a new analysis</h1>
 
     <p class="muted">
-        Select one measurement channel per analysis session.
+        Select the physical quantity you want to analyse.
+        You can upload one measurement channel per session.
     </p>
 </div>
 
 <div class="card">
-    <h2>Select measurement type</h2>
+
+    <h2>Select measurement channel</h2>
+
+    <p class="muted">
+        Choose the measurement type that matches your CSV data.
+    </p>
 
     <form method="POST" action="{{ url_for('index') }}">
 
-        <label for="measurement_type">
-            Measurement
-        </label>
-
-        <select
-            id="measurement_type"
-            name="measurement_type"
-            required
-        >
-
-            <option value="" disabled
-                {% if not selected_measurement %}selected{% endif %}>
-                Select a measurement
-            </option>
+        <div class="measurement-options">
 
             {% for key, measurement in measurements.items() %}
 
-                <option
-                    value="{{ key }}"
-                    {% if selected_measurement == key %}selected{% endif %}
-                >
-                    {{ measurement.label }} ({{ measurement.unit }})
-                </option>
+                <label class="measurement-option">
+
+                        <input
+                            type="radio"
+                            name="measurement_type"
+                            value="{{ key }}"
+                            required
+                            {% if selected_measurement == key %}checked{% endif %}
+                            >
+
+                            <div class="measurement-option-content">
+
+                                <span class="measurement-symbol">
+                                        {% if key == "temperature" %}
+                                            °C
+                                        {% elif key == "humidity" %}
+                                            %
+                                        {% elif key == "voltage" %}
+                                            V
+                                        {% endif %}
+                                </span>
+
+        <span class="measurement-title">
+            {{ measurement.label }}
+        </span>
+
+        <span class="measurement-unit">
+            Unit: {{ measurement.unit }}
+        </span>
+
+        <span class="measurement-description">
+            {% if key == "temperature" %}
+                Analyse temperature readings over time.
+            {% elif key == "humidity" %}
+                Analyse relative humidity measurements.
+            {% elif key == "voltage" %}
+                Analyse electrical voltage measurements.
+            {% endif %}
+        </span>
+
+    </div>
+
+</label>
 
             {% endfor %}
 
-        </select>
+        </div>
 
         <button type="submit">
-            Continue
+            Continue to upload
+            <span aria-hidden="true">→</span>
         </button>
 
     </form>
+
 </div>
 
 <div class="card">
-    <h3>Supported measurements</h3>
+    <h3>Analysis workflow</h3>
 
-    <div class="grid">
-
-        <div class="metric">
-            Temperature
-            <strong>°C</strong>
-        </div>
-
-        <div class="metric">
-            Relative Humidity
-            <strong>%RH</strong>
-        </div>
-
-        <div class="metric">
-            Voltage
-            <strong>V</strong>
-        </div>
-
-    </div>
+    <p class="muted">
+        Measurement selection → CSV import → Data validation
+        → Statistical analysis → Event detection → Results
+    </p>
 </div>
 
 {% endblock %}
