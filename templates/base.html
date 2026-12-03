@@ -27,6 +27,8 @@
 
             <nav class="nav-links">
                 <a href="{{ url_for('index') }}">New analysis</a>
+                
+                <a href="{{ url_for('history') }}">History</a>
 
                 {% if session.get("analysis_id") %}
                     <a href="{{ url_for('configuration') }}">Configuration</a>
