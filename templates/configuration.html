@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Configuration | Measura{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Analysis Configuration</h1>
+
+    <p>
+        File: <strong>{{ filename }}</strong>
+    </p>
+
+    <p>
+        Measurement:
+        <strong>
+            {{ measurement_info.label }}
+            ({{ measurement_info.unit }})
+        </strong>
+    </p>
+
+    <p>
+        Total records:
+        <strong>{{ total_samples }}</strong>
+    </p>
+</div>
+
+<div class="card">
+    <h2>Data quality overview</h2>
+
+    {% if data_quality.is_valid %}
+
+        <p class="normal">
+            No data quality issues detected.
+        </p>
+
+    {% else %}
+
+        <p class="warning">
+            Data quality issues detected.
+        </p>
+
+        <p>
+            Rows with issues:
+            {{ data_quality.rows_with_issues }}
+            / {{ data_quality.total_rows }}
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Row</th>
+                        <th>Issue</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for issue in data_quality.issues %}
+                    <tr>
+                        <td>{{ issue.row_number }}</td>
+                        <td>{{ issue.code }}</td>
+                        <td>{{ issue.message }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Statistical configuration</h2>
+
+    <form method="POST" action="{{ url_for('configuration') }}">
+
+        <h3>Reference baseline</h3>
+
+        <p class="muted">
+            Choose an interval that represents known-normal
+            operating behaviour. The application does not
+            automatically determine whether the reference
+            interval is healthy.
+        </p>
+
+        <label for="baseline_start">
+            Baseline start index
+        </label>
+
+        <input
+            type="number"
+            id="baseline_start"
+            name="baseline_start"
+            min="0"
+            max="{{ total_samples - 2 }}"
+            value="0"
+            required
+        >
+
+        <label for="baseline_end">
+            Baseline end index (exclusive)
+        </label>
+
+        <input
+            type="number"
+            id="baseline_end"
+            name="baseline_end"
+            min="2"
+            max="{{ total_samples }}"
+            value="{{ [total_samples - 2, 2] | max }}"
+            required
+        >
+
+        <p class="muted">
+            Indices start at 0. Start is included; end is excluded.
+            At least two records are required.
+        </p>
+
+        <h3 style="margin-top: 30px;">
+            Evaluation settings
+        </h3>
+
+        <label for="window_size">
+            Evaluation window size
+        </label>
+
+        <input
+            type="number"
+            id="window_size"
+            name="window_size"
+            min="2"
+            value="2"
+            required
+        >
+
+        <label for="alpha">
+            Significance level (alpha)
+        </label>
+
+        <input
+            type="number"
+            id="alpha"
+            name="alpha"
+            min="0.000001"
+            max="0.999999"
+            step="any"
+            value="0.05"
+            required
+        >
+
+        <p class="muted">
+            Alpha is the statistical significance criterion.
+            It is not a physical safety limit.
+        </p>
+
+        <button type="submit">
+            Run analysis
+        </button>
+
+    </form>
+</div>
+
+{% endblock %}

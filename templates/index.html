@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+
+{% block title %}New Analysis | Measura{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div class="eyebrow">Measurement workspace</div>
+
+    <h1>Start a new analysis</h1>
+
+    <p class="muted">
+        Select the physical quantity you want to analyse.
+        You can upload one measurement channel per session.
+    </p>
+</div>
+
+<div class="card">
+
+    <h2>Select measurement channel</h2>
+
+    <p class="muted">
+        Choose the measurement type that matches your CSV data.
+    </p>
+
+    <form method="POST" action="{{ url_for('index') }}">
+
+        <div class="measurement-options">
+
+            {% for key, measurement in measurements.items() %}
+
+                <label class="measurement-option">
+
+                        <input
+                            type="radio"
+                            name="measurement_type"
+                            value="{{ key }}"
+                            required
+                            {% if selected_measurement == key %}checked{% endif %}
+                            >
+
+                            <div class="measurement-option-content">
+
+                                <span class="measurement-symbol">
+                                        {% if key == "temperature" %}
+                                            °C
+                                        {% elif key == "humidity" %}
+                                            %
+                                        {% elif key == "voltage" %}
+                                            V
+                                        {% endif %}
+                                </span>
+
+        <span class="measurement-title">
+            {{ measurement.label }}
+        </span>
+
+        <span class="measurement-unit">
+            Unit: {{ measurement.unit }}
+        </span>
+
+        <span class="measurement-description">
+            {% if key == "temperature" %}
+                Analyse temperature readings over time.
+            {% elif key == "humidity" %}
+                Analyse relative humidity measurements.
+            {% elif key == "voltage" %}
+                Analyse electrical voltage measurements.
+            {% endif %}
+        </span>
+
+    </div>
+
+</label>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit">
+            Continue to upload
+            <span aria-hidden="true">→</span>
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card">
+    <h3>Analysis workflow</h3>
+
+    <p class="muted">
+        Measurement selection → CSV import → Data validation
+        → Statistical analysis → Event detection → Results
+    </p>
+</div>
+
+{% endblock %}

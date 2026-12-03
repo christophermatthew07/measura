@@ -1,0 +1,890 @@
+
+/* =====================================================
+   MEASURA — ENGINEERING DATA ANALYZER
+   Main Design System
+   ===================================================== */
+
+
+/* =====================================================
+   1. DESIGN TOKENS
+   ===================================================== */
+
+:root {
+    --background: #f3f6fa;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --surface-hover: #f1f5f9;
+
+    --text: #172538;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+
+    --primary: #1769aa;
+    --primary-dark: #105386;
+    --primary-soft: #eaf3fb;
+
+    --success: #15803d;
+    --success-soft: #eaf7ef;
+
+    --warning: #b7791f;
+    --warning-soft: #fff7e6;
+
+    --critical: #c2413b;
+    --critical-soft: #fff0ef;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --shadow-card:
+        0 2px 8px rgba(15, 23, 42, 0.035),
+        0 8px 24px rgba(15, 23, 42, 0.045);
+
+    --content-width: 1120px;
+}
+
+
+/* =====================================================
+   2. RESET AND GLOBAL STYLES
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--text);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    margin: 0 0 12px;
+    font-size: clamp(26px, 4vw, 35px);
+    font-weight: 750;
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+p {
+    margin: 8px 0 14px;
+}
+
+
+/* =====================================================
+   3. NAVIGATION
+   Compatible with current base.html
+   ===================================================== */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+    width: min(var(--content-width), 92%);
+    min-height: 72px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+
+    color: var(--text);
+
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+}
+
+.brand-mark {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--primary);
+    color: white;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-links a {
+    padding: 9px 13px;
+
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.nav-links a:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+
+/* =====================================================
+   4. MAIN CONTENT
+   ===================================================== */
+
+main {
+    width: min(var(--content-width), 92%);
+    min-height: calc(100vh - 190px);
+
+    margin: 38px auto 70px;
+}
+
+.page-heading {
+    margin-bottom: 26px;
+}
+
+.eyebrow {
+    margin-bottom: 8px;
+
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.muted {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+
+/* =====================================================
+   5. CARDS
+   ===================================================== */
+
+.card {
+    width: 100%;
+    min-width: 0;
+
+    padding: 27px;
+    margin-bottom: 22px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-card);
+}
+
+.card:last-child {
+    margin-bottom: 0;
+}
+
+.card .card {
+    background: var(--surface-soft);
+    box-shadow: none;
+}
+
+
+/* =====================================================
+   6. GRID AND STATISTICS
+   ===================================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 14px;
+}
+
+.metric {
+    min-width: 0;
+    padding: 19px;
+
+    background: var(--surface-soft);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.metric strong {
+    display: block;
+
+    margin-top: 9px;
+
+    color: var(--text);
+
+    font-size: clamp(20px, 3vw, 27px);
+    font-weight: 750;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================================
+   7. FORMS
+   ===================================================== */
+
+form {
+    width: 100%;
+}
+
+label {
+    display: block;
+
+    margin: 17px 0 8px;
+
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 46px;
+
+    padding: 11px 13px;
+
+    background: white;
+    color: var(--text);
+
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+
+    outline: none;
+
+    transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+input[type="file"] {
+    min-height: auto;
+    padding: 13px;
+
+    background: var(--surface-soft);
+
+    border: 1px dashed var(--border-strong);
+
+    cursor: pointer;
+}
+
+input[type="number"] {
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   8. BUTTONS
+   ===================================================== */
+
+button,
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 44px;
+    padding: 11px 19px;
+    margin-top: 20px;
+
+    background: var(--primary);
+    color: white;
+
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.18s ease,
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+button:hover,
+.button:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+
+    box-shadow:
+        0 4px 12px rgba(23, 105, 170, 0.16);
+
+    transform: translateY(-1px);
+}
+
+button:active,
+.button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: white;
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+.secondary:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+    border-color: var(--border-strong);
+    box-shadow: none;
+}
+
+
+/* =====================================================
+   9. MEASUREMENT SELECTION
+   Important: supports existing span-based HTML
+   ===================================================== */
+
+.measurement-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 16px;
+
+    width: 100%;
+    margin-top: 24px;
+}
+
+.measurement-option {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    cursor: pointer;
+}
+
+/* Hide native radio without affecting layout */
+
+.measurement-option input[type="radio"] {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+
+    border: 0;
+}
+
+/* Actual card.
+   display:flex is important because the current HTML
+   uses a SPAN as the card wrapper. */
+
+.measurement-option-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    height: 100%;
+    min-height: 190px;
+    min-width: 0;
+
+    padding: 22px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Hover */
+
+.measurement-option:hover
+.measurement-option-content {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+
+    transform: translateY(-2px);
+}
+
+/* Selected card */
+
+.measurement-option input[type="radio"]:checked
++ .measurement-option-content {
+    border: 2px solid var(--primary);
+
+    background: var(--primary-soft);
+
+    box-shadow:
+        0 0 0 3px rgba(23, 105, 170, 0.08);
+}
+
+/* Keyboard focus */
+
+.measurement-option input[type="radio"]:focus-visible
++ .measurement-option-content {
+    outline: 3px solid rgba(23, 105, 170, 0.25);
+    outline-offset: 3px;
+}
+
+
+/* Measurement symbol */
+
+.measurement-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+
+    margin-bottom: 19px;
+
+    background: #e9eef5;
+    color: var(--primary);
+
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+/* Measurement title */
+
+.measurement-title {
+    display: block;
+
+    color: var(--text);
+
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+
+/* Measurement unit */
+
+.measurement-unit {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Measurement description */
+
+.measurement-description {
+    display: block;
+
+    margin-top: 12px;
+
+    color: var(--text-secondary);
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   10. STATUS AND BADGES
+   ===================================================== */
+
+.normal {
+    color: var(--success);
+}
+
+.warning {
+    color: var(--warning);
+}
+
+.critical {
+    color: var(--critical);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 5px 10px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.badge.normal {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.badge.warning {
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+.badge.critical {
+    background: var(--critical-soft);
+    color: var(--critical);
+}
+
+
+/* =====================================================
+   11. FLASH MESSAGES
+   ===================================================== */
+
+.flash {
+    padding: 13px 16px;
+    margin-bottom: 18px;
+
+    background: var(--critical-soft);
+    color: var(--critical);
+
+    border: 1px solid #f4d0cd;
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.flash.success {
+    background: var(--success-soft);
+    color: var(--success);
+
+    border-color: #c8e9d3;
+}
+
+
+/* =====================================================
+   12. TABLES
+   ===================================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+th,
+td {
+    padding: 13px 15px;
+
+    text-align: left;
+
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--surface-soft);
+
+    color: var(--text-secondary);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+td {
+    color: var(--text);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #fafcff;
+}
+
+
+/* =====================================================
+   13. CHARTS
+   ===================================================== */
+
+canvas {
+    display: block;
+
+    width: 100% !important;
+    max-width: 100%;
+
+    max-height: 390px;
+}
+
+
+/* =====================================================
+   14. CSV AND CODE BLOCKS
+   ===================================================== */
+
+pre {
+    overflow-x: auto;
+
+    padding: 17px;
+
+    background: #172538;
+    color: #dbeafe;
+
+    border-radius: var(--radius-md);
+
+    font-family:
+        "Cascadia Code",
+        Consolas,
+        monospace;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   15. FOOTER
+   ===================================================== */
+
+footer {
+    padding: 25px 5%;
+
+    background: white;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =====================================================
+   16. RESPONSIVE LAYOUT
+   ===================================================== */
+
+/* Tablet */
+
+@media (max-width: 760px) {
+
+    .topbar-inner {
+        min-height: 64px;
+    }
+
+    .measurement-options {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    main {
+        margin-top: 25px;
+    }
+
+    .card {
+        padding: 21px;
+    }
+
+    .grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+}
+
+
+/* Smartphone */
+
+@media (max-width: 480px) {
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .brand-mark {
+        width: 32px;
+        height: 32px;
+    }
+
+    .nav-links a {
+        padding: 6px;
+        font-size: 10px;
+    }
+
+    .measurement-options {
+        grid-template-columns: 1fr;
+    }
+
+    .measurement-option-content {
+        min-height: 160px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 18px;
+    }
+
+    .metric strong {
+        font-size: 23px;
+    }
+
+    main {
+        width: 94%;
+    }
+}

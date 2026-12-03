@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Measura{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="topbar-inner">
+
+            <a class="brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">M</span>
+                MEASURA
+            </a>
+
+            <nav class="nav-links">
+                <a href="{{ url_for('index') }}">New analysis</a>
+
+                {% if session.get("analysis_id") %}
+                    <a href="{{ url_for('configuration') }}">Configuration</a>
+                    <a href="{{ url_for('results') }}">Results</a>
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <footer>
+        MEASURA &nbsp;·&nbsp; Engineering Measurement Data Analyzer
+    </footer>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>
