@@ -313,10 +313,15 @@ def detect_anomalies(
 
         if reference_sd > 0:
             standard_deviation_ratio = current_sd / reference_sd
+            zero_variance_baseline = False
+
         elif current_sd > 0:
-            standard_deviation_ratio = math.inf
+            standard_deviation_ratio = None
+            zero_variance_baseline = True
+
         else:
             standard_deviation_ratio = 1.0
+            zero_variance_baseline = True
 
         mean_p_value = _safe_welch_p_value(
             reference_values,
@@ -338,6 +343,7 @@ def detect_anomalies(
             "standard_deviation_ratio": standard_deviation_ratio,
             "mean_p_value_raw": mean_p_value,
             "variability_p_value_raw": variability_p_value,
+            "zero_variance_baseline": zero_variance_baseline,
         })
 
         evaluations.append(row)
