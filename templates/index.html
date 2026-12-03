@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}New Analysis | Measura{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>New Measurement Analysis</h1>
+
+    <p>
+        Start a new analysis by selecting the type of physical
+        quantity you want to examine.
+    </p>
+
+    <p class="muted">
+        Select one measurement channel per analysis session.
+    </p>
+</div>
+
+<div class="card">
+    <h2>Select measurement type</h2>
+
+    <form method="POST" action="{{ url_for('index') }}">
+
+        <label for="measurement_type">
+            Measurement
+        </label>
+
+        <select
+            id="measurement_type"
+            name="measurement_type"
+            required
+        >
+
+            <option value="" disabled
+                {% if not selected_measurement %}selected{% endif %}>
+                Select a measurement
+            </option>
+
+            {% for key, measurement in measurements.items() %}
+
+                <option
+                    value="{{ key }}"
+                    {% if selected_measurement == key %}selected{% endif %}
+                >
+                    {{ measurement.label }} ({{ measurement.unit }})
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">
+            Continue
+        </button>
+
+    </form>
+</div>
+
+<div class="card">
+    <h3>Supported measurements</h3>
+
+    <div class="grid">
+
+        <div class="metric">
+            Temperature
+            <strong>°C</strong>
+        </div>
+
+        <div class="metric">
+            Relative Humidity
+            <strong>%RH</strong>
+        </div>
+
+        <div class="metric">
+            Voltage
+            <strong>V</strong>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

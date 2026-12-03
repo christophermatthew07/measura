@@ -1,0 +1,394 @@
+{% extends "base.html" %}
+
+{% block title %}Results | Measura{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Analysis Results</h1>
+
+    <p>File: <strong>{{ filename }}</strong></p>
+
+    <p>
+        Measurement:
+        <strong>
+            {{ measurement_info.label }}
+            ({{ measurement_info.unit }})
+        </strong>
+    </p>
+
+    <a class="button secondary" href="{{ url_for('configuration') }}">
+        Change configuration
+    </a>
+
+    <a class="button" href="{{ url_for('reset') }}">
+        New analysis
+    </a>
+</div>
+
+<div class="card">
+    <h2>Descriptive statistics</h2>
+
+    <div class="grid">
+        <div class="metric">
+            Mean
+            <strong>{{ statistics.mean if statistics.mean is not none else "N/A" }}</strong>
+        </div>
+
+        <div class="metric">
+            Median
+            <strong>{{ statistics.median if statistics.median is not none else "N/A" }}</strong>
+        </div>
+
+        <div class="metric">
+            Minimum
+            <strong>{{ statistics.minimum if statistics.minimum is not none else "N/A" }}</strong>
+        </div>
+
+        <div class="metric">
+            Maximum
+            <strong>{{ statistics.maximum if statistics.maximum is not none else "N/A" }}</strong>
+        </div>
+
+        <div class="metric">
+            Range
+            <strong>{{ statistics.range if statistics.range is not none else "N/A" }}</strong>
+        </div>
+
+        <div class="metric">
+            Sample standard deviation
+            <strong>{{ statistics.sample_standard_deviation if statistics.sample_standard_deviation is not none else "N/A" }}</strong>
+        </div>
+    </div>
+
+    <p class="muted">
+        Valid numeric samples:
+        {{ statistics.valid_numeric_samples }}
+        / {{ measurements | length }}
+    </p>
+
+    <p>
+        Maximum absolute rate of change:
+        <strong>
+            {% if rate_of_change.available %}
+                {{ rate_of_change.value }}
+                {{ measurement_info.unit }}/s
+            {% else %}
+                Not available
+            {% endif %}
+        </strong>
+    </p>
+
+    {% if not rate_of_change.available %}
+        <p class="muted">{{ rate_of_change.unavailable_reason }}</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Measurement profile</h2>
+
+    <canvas id="measurementChart"></canvas>
+</div>
+
+<div class="card">
+    <h2>Data quality</h2>
+
+    {% if data_quality.is_valid %}
+        <p class="normal">All measurement records passed validation.</p>
+    {% else %}
+        <p class="warning">
+            {{ data_quality.rows_with_issues }}
+            records contain data quality issues.
+        </p>
+    {% endif %}
+
+    <p>
+        Total records: {{ data_quality.total_rows }}
+    </p>
+
+    {% if data_quality.issues %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Row</th>
+                        <th>Issue</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for issue in data_quality.issues %}
+                    <tr>
+                        <td>{{ issue.row_number }}</td>
+                        <td>{{ issue.code }}</td>
+                        <td>{{ issue.message }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Reference baseline</h2>
+
+    <p>
+        Method: User-selected reference interval
+    </p>
+
+    <div class="grid">
+        <div class="metric">
+            Samples
+            <strong>{{ baseline.sample_count }}</strong>
+        </div>
+
+        <div class="metric">
+            Mean
+            <strong>{{ baseline.mean }}</strong>
+        </div>
+
+        <div class="metric">
+            Standard deviation
+            <strong>{{ baseline.standard_deviation }}</strong>
+        </div>
+    </div>
+
+    <p class="muted">
+        Start: {{ baseline.start_timestamp }}<br>
+        End: {{ baseline.end_timestamp }}
+    </p>
+</div>
+
+<div class="card">
+    <h2>Anomaly detection</h2>
+
+    <p>
+        Method:
+        {{ anomaly.method }}
+    </p>
+
+    <p>
+        Window size:
+        {{ anomaly.settings.window_size }}
+        &nbsp; | &nbsp;
+        Alpha:
+        {{ anomaly.settings.alpha }}
+        &nbsp; | &nbsp;
+        Correction:
+        {{ anomaly.settings.multiple_testing_correction }}
+    </p>
+
+    <div class="grid">
+        {% for status, count in anomaly.summary.items() %}
+        <div class="metric">
+            {{ status | title }}
+            <strong class="{{ status }}">{{ count }}</strong>
+        </div>
+        {% endfor %}
+    </div>
+
+    <h3 style="margin-top: 25px;">Window evaluations</h3>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Window</th>
+                    <th>Rows</th>
+                    <th>Mean difference</th>
+                    <th>SD ratio</th>
+                    <th>Mean p-value</th>
+                    <th>Variability p-value</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in anomaly.evaluations %}
+                <tr>
+                    <td>{{ item.window_number }}</td>
+                    <td>{{ item.start_row }} – {{ item.end_row }}</td>
+
+                    <td>
+                        {{ item.mean_difference if item.mean_difference is defined else "—" }}
+                    </td>
+
+                    <td>
+                        {{ item.standard_deviation_ratio if item.standard_deviation_ratio is defined and item.standard_deviation_ratio is not none else "—" }}
+                    </td>
+
+                    <td>
+                        {{ item.mean_p_value_adjusted if item.mean_p_value_adjusted is defined else "—" }}
+                    </td>
+
+                    <td>
+                        {{ item.variability_p_value_adjusted if item.variability_p_value_adjusted is defined else "—" }}
+                    </td>
+
+                    <td class="{{ item.status }}">
+                        <strong>{{ item.status | title }}</strong>
+
+                        {% if item.reason is defined %}
+                            <br>
+                            <span class="muted">{{ item.reason }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">No evaluation windows available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Detected events</h2>
+
+    <p>
+        Total events:
+        <strong>{{ event_result.summary.event_count }}</strong>
+    </p>
+
+    <div class="grid">
+        <div class="metric">
+            Warning events
+            <strong class="warning">
+                {{ event_result.summary.warning_event_count }}
+            </strong>
+        </div>
+
+        <div class="metric">
+            Critical events
+            <strong class="critical">
+                {{ event_result.summary.critical_event_count }}
+            </strong>
+        </div>
+    </div>
+
+    {% for event in event_result.events %}
+        <div class="card" style="margin-top: 20px;">
+            <h3>
+                {{ event.event_id }}
+                —
+                <span class="{{ event.severity }}">
+                    {{ event.severity | title }}
+                </span>
+            </h3>
+
+            <p>
+                Event type: {{ event.event_type }}
+            </p>
+
+            <p>
+                Conditions: {{ event.conditions | join(", ") }}
+            </p>
+
+            <p>
+                Rows: {{ event.start_row }} – {{ event.end_row }}
+            </p>
+
+            <p>
+                Duration:
+                {{ event.duration_seconds if event.duration_seconds is not none else "N/A" }}
+                seconds
+            </p>
+
+            <p>
+                Windows: {{ event.window_count }}
+            </p>
+
+            <p>
+                Maximum absolute mean difference:
+                {{ event.maximum_absolute_mean_difference if event.maximum_absolute_mean_difference is not none else "N/A" }}
+            </p>
+        </div>
+    {% else %}
+        <p class="normal">
+            No warning or critical events were detected.
+        </p>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <h2>Statistical interpretation</h2>
+
+    <p>
+        {{ anomaly.severity_policy.note }}
+    </p>
+
+    <ul>
+        <li>Normal: No statistically significant change detected.</li>
+        <li>Warning: A significant mean or variance change was detected.</li>
+        <li>Critical: A significant mean change and variance increase were both detected.</li>
+    </ul>
+
+    <p class="muted">
+        These results depend on the selected reference interval,
+        window size, significance level, and statistical assumptions.
+        Strong serial correlation can invalidate ordinary
+        two-sample test p-values.
+    </p>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const timestamps = {{ measurements | map(attribute='timestamp') | list | tojson }};
+    const values = {{ measurements | map(attribute='value') | list | tojson }};
+
+    const context = document
+        .getElementById("measurementChart")
+        .getContext("2d");
+
+    new Chart(context, {
+        type: "line",
+
+        data: {
+            labels: timestamps,
+
+            datasets: [{
+                label: "{{ measurement_info.label }} ({{ measurement_info.unit }})",
+                data: values,
+                borderWidth: 2,
+                tension: 0.15,
+                spanGaps: false
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            interaction: {
+                intersect: false,
+                mode: "index"
+            },
+
+            scales: {
+                x: {
+                    title: {
+                        display: true,
+                        text: "Timestamp"
+                    }
+                },
+
+                y: {
+                    title: {
+                        display: true,
+                        text: "{{ measurement_info.unit }}"
+                    }
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Upload | Measura{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h1>Upload Measurement Data</h1>
+
+    <p>
+        Selected measurement:
+        <strong>
+            {{ measurement_info.label }}
+            ({{ measurement_info.unit }})
+        </strong>
+    </p>
+
+    <p class="muted">
+        Make sure your CSV contains data for the selected
+        measurement type.
+    </p>
+
+    <a href="{{ url_for('index') }}" class="button secondary">
+        Change measurement
+    </a>
+</div>
+
+<div class="card">
+    <h2>Select CSV file</h2>
+
+    <form
+        method="POST"
+        action="{{ url_for('upload') }}"
+        enctype="multipart/form-data"
+    >
+
+        <label for="file">Measurement CSV</label>
+
+        <input
+            type="file"
+            id="file"
+            name="file"
+            accept=".csv"
+            required
+        >
+
+        <button type="submit">
+            Upload and validate
+        </button>
+
+    </form>
+</div>
+
+<div class="card">
+    <h3>Required CSV structure</h3>
+
+    <pre>timestamp,value
+2026-12-02 10:00:00,24.5
+2026-12-02 10:00:01,24.8
+2026-12-02 10:00:02,25.1</pre>
+
+    <p class="muted">
+        Required columns: timestamp and value.
+    </p>
+
+    <p class="muted">
+        Timestamp format: YYYY-MM-DD HH:MM:SS
+    </p>
+
+    <p class="muted">
+        Maximum file size: 16 MB. Only CSV files are supported.
+    </p>
+
+</div>
+
+{% endblock %}
