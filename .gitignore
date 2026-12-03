@@ -241,3 +241,18 @@ __marimo__/
 !/reports/.gitkeep
 
 /database/*.sqlite3
+
+# Local secrets and runtime data
+/instance/
+
+/uploads/*
+!/uploads/.gitkeep
+
+/reports/*
+!/reports/.gitkeep
+
+/database/*.sqlite3
+/database/*.sqlite3-shm
+/database/*.sqlite3-wal
+
+.env
